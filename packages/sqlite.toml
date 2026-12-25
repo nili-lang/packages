@@ -1,0 +1,5 @@
+about = "SQLite databases, with values for each ? and rows read by column name"
+url = "https://github.com/nili-lang/sqlite"
+license = "MIT"
+version = "v0.1.0"
+commit = "e9eda3c00e880a39810c57998795574088181962"
