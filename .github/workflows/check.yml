@@ -25,12 +25,31 @@ jobs:
           tag=$(basename "$(cat url)"); rm url
           curl -fsSL "https://github.com/nili-lang/nili/releases/download/$tag/nili-$tag-linux-x86_64.tar.gz" | tar xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/nili-$tag-linux-x86_64" >> "$GITHUB_PATH"
-      - name: the packages this pull request adds
+      - name: the packages this pull request changes
         if: github.event_name == 'pull_request'
         run: |
-          git show "origin/$GITHUB_BASE_REF:list.txt" > "$RUNNER_TEMP/old.txt"
-          git show "origin/$GITHUB_BASE_REF:check.py" > "$RUNNER_TEMP/check.py"
-          python3 "$RUNNER_TEMP/check.py" list.txt "$RUNNER_TEMP/old.txt"
+          git show "origin/$GITHUB_BASE_REF:pkg.py" > "$RUNNER_TEMP/pkg.py"
+          python3 "$RUNNER_TEMP/pkg.py" check --since "origin/$GITHUB_BASE_REF"
       - name: every package
         if: github.event_name != 'pull_request'
-        run: python3 check.py list.txt
+        run: python3 pkg.py check
+
+  # nili 0.6 and 0.7 only read list.txt
+  list:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: list
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          python3 pkg.py list
+          git diff --quiet -- list.txt && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "list.txt from packages" -- list.txt
+          git push -q
