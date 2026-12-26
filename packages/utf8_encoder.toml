@@ -1,0 +1,5 @@
+about = "utf-8 encoder for nili"
+url = "https://github.com/javav12/utf8_encoder"
+license = "MIT"
+version = "v0.1.0"
+commit = "ee3e9f2c4969348345d022550ff585a88ae9036b"
