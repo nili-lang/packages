@@ -1,0 +1,5 @@
+about = "str manager for nili uses no heap"
+url = "https://github.com/javav12/str_man"
+license = "MIT"
+version = "v0.2.0"
+commit = "d593fe2c7ca06d37172505c50388bf00585edbdf"
