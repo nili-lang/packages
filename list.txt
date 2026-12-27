@@ -2,3 +2,5 @@
 ansii_color https://github.com/javav12/ansii_color Color codes for the terminal
 repl https://github.com/javav12/repl Repl for nili
 sqlite https://github.com/nili-lang/sqlite SQLite databases, with values for each ? and rows read by column name
+str_man https://github.com/javav12/str_man str manager for nili uses no heap
+utf8_encoder https://github.com/javav12/utf8_encoder utf-8 encoder for nili
