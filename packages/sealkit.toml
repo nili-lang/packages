@@ -1,0 +1,5 @@
+about = "Windows, buttons, lists, charts and the rest of a user interface, on SDL3"
+url = "https://github.com/nili-lang/sealkit"
+license = "MIT"
+version = "v0.1.0"
+commit = "0f537ee3e55c570e8da34e2541c82df27cbf50b0"
