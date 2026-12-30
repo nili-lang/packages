@@ -1,5 +1,6 @@
 # made by pkg.py from packages/, for nili 0.6 and 0.7. don't change it by hand
 ansii_color https://github.com/javav12/ansii_color Color codes for the terminal
+nili_dive https://github.com/tuna4ll/nilidive A small game in the terminal, a seal dives for fish
 repl https://github.com/javav12/repl Repl for nili
 sealkit https://github.com/nili-lang/sealkit Windows, buttons, lists, charts and the rest of a user interface, on SDL3
 sqlite https://github.com/nili-lang/sqlite SQLite databases, with values for each ? and rows read by column name
