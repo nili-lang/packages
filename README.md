@@ -5,9 +5,10 @@ The packages `nili search` and `nili add` know. Each has a file here that says w
 ```
 nili search json
 nili add colors
+nili install nili-dive
 ```
 
-`nili add` writes the package into your `nili.toml` and fetches it. Then `import colors.palette;` is `palette.nili` in that package.
+`nili add` writes the package into your `nili.toml` and fetches it. Then `import colors.palette;` is `palette.nili` in that package. `nili install` is for programs, it builds one and puts it where your shell finds it.
 
 ## A package
 
@@ -29,22 +30,19 @@ What a package needs itself is in the `nili.toml` of its own repo, `nili add` fe
 
 1. Put your `.nili` files at the top of a public git repo, with a license. If there is one main module, call it like the package.
 2. Tag a version like `v0.1.0` and push the tag.
-3. In a fork of this repo, let `pkg.py` write the file, fill in `about` and `license`, and check it. It needs Python 3.11 and `nili`:
+3. In your repo:
 
 ```
-python3 pkg.py new https://github.com/someone/colors
-python3 pkg.py check
+nili publish "Named colors and palettes for the terminal"
 ```
 
-4. Open a pull request with `packages/colors.toml` in it.
+It checks the package, shows its file and opens the pull request with [gh](https://cli.github.com). Without `gh` it gives you a page to send it from. Nili before 0.8.4 has no `nili publish`, there you write `packages/colors.toml` in a fork, or let `python3 pkg.py new URL` do it.
+
+A program with a `main.nili` can be here too, people get it with `nili install`.
 
 ## A new version
 
-Tag it, then open a pull request with what this changes:
-
-```
-python3 pkg.py bump colors
-```
+Tag it, push the tag and say `nili publish` again.
 
 ## What is checked
 
