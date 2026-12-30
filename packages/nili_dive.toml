@@ -1,0 +1,5 @@
+about = "A small game in the terminal, a seal dives for fish"
+url = "https://github.com/tuna4ll/nilidive"
+license = "MIT"
+version = "v1.0.0"
+commit = "fea0753ca8078a982b9802afef647450f7eef933"
